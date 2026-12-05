@@ -1,14 +1,19 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:powerlifting_app/bench_entry.dart';
+import 'package:flutter/material.dart';
 
-void main() {
-  test('Epley : 100 kg x 5 donne environ 116,67 kg', () {
-    final entry = BenchEntry(date: DateTime(2026), weightKg: 100, reps: 5);
-    expect(entry.estimated1RM, closeTo(116.67, 0.01));
-  });
+void main() => runApp(const PowerliftingApp());
 
-  test('Une seule répétition donne la charge elle-même', () {
-    final entry = BenchEntry(date: DateTime(2026), weightKg: 120, reps: 1);
-    expect(entry.estimated1RM, 120);
-  });
+class PowerliftingApp extends StatelessWidget {
+  const PowerliftingApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Powerlifting',
+      theme: ThemeData.dark(useMaterial3: true),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Powerlifting')),
+        body: const Center(child: Text('Projet prêt')),
+      ),
+    );
+  }
 }
